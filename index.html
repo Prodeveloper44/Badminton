@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="Your personal badminton training court. Log every set, build consistency, and train with purpose.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>COURT MODE — Badminton Training</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M20 8v24M8 15h24M8 25h24' stroke='%23b7ff4a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Court Mode home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>COURT<span class="brand-light"> MODE</span></span></a>
+      <div class="live-tag"><span class="live-dot"></span> YOUR TRAINING SPACE</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> SHOW UP. GET BETTER.</p><h1>Own your<br><span>next point.</span></h1><p class="hero-sub">A little better every day starts right here.</p></div>
+        <div class="hero-art" aria-hidden="true"><div class="court court-one"></div><div class="court court-two"></div><div class="court-net"></div><span class="hero-shuttle">✳</span><span class="hero-orbit"></span><span class="hero-label">PLAY<br>WITH<br>INTENT</span></div>
+      </section>
+
+      <section class="dashboard" aria-label="Training progress">
+        <div class="section-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h2>Your progress</h2></div><span class="sync-badge"><span class="sync-icon">↻</span> SAVED ON DEVICE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card week-stat"><div class="stat-top"><span>THIS WEEK</span><span class="stat-glyph">◉</span></div><div class="week-body"><div class="ring-wrap"><svg class="progress-ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="ring-track" cx="38" cy="38" r="32"/><circle class="ring-fill" id="weekRing" cx="38" cy="38" r="32"/></svg><span id="weekPercent">0%</span></div><div><strong id="weekCount">0<span> / 40</span></strong><small>exercises complete</small></div></div><div class="stat-foot"><span class="mini-dot"></span> <span id="weekMessage">A fresh week is yours.</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>TODAY</span><span class="stat-glyph">◷</span></div><div class="stat-number" id="dayPercent">0<em>%</em></div><div class="meter"><span id="dayMeter"></span></div><div class="stat-foot"><span id="dayCounts">0 of 5 exercises</span></div></article>
+          <article class="stat-card reps-stat"><div class="stat-top"><span>WEEKLY REPS</span><span class="stat-glyph">↗</span></div><div class="rep-percent" id="repPercent">0<em>%</em></div><div class="rep-breakdown"><span>OF YOUR PLANNED REPS</span><b id="repPlan">0 / 0</b></div><div class="meter reps-meter"><span id="repMeter"></span></div></article>
+        </div>
+      </section>
+
+      <section class="training-layout">
+        <div class="schedule-column">
+          <div class="section-heading"><div><p class="eyebrow">YOUR WEEK, YOUR PACE</p><h2>Training plan</h2></div><span class="week-label"><span class="live-dot"></span><span id="weekRange">THIS WEEK</span></span></div>
+          <div class="day-strip" id="dayStrip" role="tablist" aria-label="Training days"></div>
+          <article class="day-panel" id="dayPanel"></article>
+        </div>
+        <aside class="side-column">
+          <section class="timer-card"><div class="side-heading"><div><p class="eyebrow">RESET &amp; REFUEL</p><h2>Rest timer</h2></div><span class="timer-icon">◷</span></div><div class="timer-display" id="timerDisplay" aria-live="off">00:45</div><div class="timer-status" id="timerStatus">A good rest makes a better next set.</div><div class="timer-presets" aria-label="Rest duration"><button class="preset" data-seconds="30">30<span>SEC</span></button><button class="preset selected" data-seconds="45">45<span>SEC</span></button><button class="preset" data-seconds="60">60<span>SEC</span></button><button class="preset" data-seconds="90">90<span>SEC</span></button></div><div class="timer-controls"><button class="timer-main" id="timerStart"><span>▶</span> START</button><button class="timer-reset" id="timerReset" aria-label="Reset timer">↺</button></div></section>
+          <section class="tip-card"><div class="tip-icon">✳</div><div><p class="eyebrow">A NOTE FOR TODAY</p><p>Quality beats quantity. Log the reps you actually did, and come back tomorrow.</p></div></section>
+          <section class="save-card"><span class="save-check">✓</span><div><strong>Your training, remembered.</strong><p>Every set saves automatically on this device.</p></div><span class="save-arrow">↗</span></section>
+        </aside>
+      </section>
+      <footer><span class="footer-brand">COURT MODE</span><span>MADE FOR THE NEXT POINT.</span><a href="#top">BACK TO TOP ↑</a></footer>
+    </main>
+  </div>
+
+  <dialog id="howDialog" class="how-dialog"><button class="dialog-close" id="dialogClose" aria-label="Close instructions">×</button><div class="dialog-kicker"><span class="live-dot"></span> DRILL ACADEMY</div><h2 id="dialogTitle"></h2><p class="dialog-prescription" id="dialogPrescription"></p><div class="dialog-section"><h3><span>01</span> HOW TO</h3><ol id="dialogSteps"></ol></div><div class="dialog-section"><h3><span>02</span> TECHNIQUE TIPS</h3><ul id="dialogTips"></ul></div><div class="dialog-section mistakes"><h3><span>03</span> WATCH OUT FOR</h3><ul id="dialogMistakes"></ul></div><button class="dialog-done" id="dialogDone">GOT IT <span>→</span></button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
